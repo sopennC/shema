@@ -1,4 +1,4 @@
-const E='e-9af0f25a27',A='a-08b040c1fb',L=["./","app.css","app.js","eds.woff2","icon-180.png","icon-192.png","icon-512.png","icon.svg","index.html","licenses.txt","manifest.webmanifest","math.woff2"];
+const E='e-9af0f25a27',A='a-27de2c5424',L=["./","app.css","app.js","eds.woff2","icon-180.png","icon-192.png","icon-512.png","icon.svg","index.html","licenses.txt","manifest.webmanifest","math.woff2"];
 addEventListener('install',e=>e.waitUntil((async()=>{const a=await caches.open(A);await a.addAll(L.map(u=>new Request(u,{cache:'reload'})));const c=await caches.open(E);if(!await c.match('engine.js'))await c.add(new Request('engine.js',{cache:'reload'}));await skipWaiting()})()));
 addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==E&&k!==A&&/^[ea]-/.test(k))await caches.delete(k);await clients.claim()})()));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith((async()=>(await caches.match(e.request,{ignoreSearch:true}))||fetch(e.request))())});
